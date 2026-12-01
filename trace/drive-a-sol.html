@@ -403,6 +403,11 @@ textarea{width:100%;min-height:120px;font:11px/1.4 var(--mono);background:var(--
   .film{grid-auto-columns:minmax(150px,1fr)}
 }
 
+
+/* end screen: the three follow-on buttons get their own row, so the instruction keeps its width */
+.instr{min-width:min(100%,260px)}
+@media (min-width:1001px){.actbar:has(.acts>:nth-child(3)){grid-template-columns:minmax(0,1fr) auto auto}.actbar:has(.acts>:nth-child(3)) .instr{grid-column:1;grid-row:1}.actbar:has(.acts>:nth-child(3)) .loopkey{grid-column:2;grid-row:1}.actbar:has(.acts>:nth-child(3)) .primwrap{grid-column:3;grid-row:1}.actbar:has(.acts>:nth-child(3)) .acts{grid-column:1/-1;grid-row:2}}
+@media (min-width:701px) and (max-width:1000px){.actbar:has(.acts>:nth-child(3)) .acts{grid-column:1;grid-row:3}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 

@@ -5956,6 +5956,21 @@ p,figcaption,li,dd,h3{text-wrap:pretty}
 .live-f img{object-position:top left}
 @media (max-width:640px){.live-f{height:min(720px,calc(100vh - 120px));aspect-ratio:auto}.live-f img{object-position:top left}}
 .live-go{left:auto;top:auto;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);translate:none}
+/* why the open booth */
+.w7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,72px);margin-top:clamp(48px,5vw,80px);align-items:start}
+.w7-pick{background:var(--lime);padding:clamp(24px,3vw,40px)}
+.w7-pick .no{color:var(--ink)}
+.w7-pick h3{font:400 clamp(24px,2.3vw,34px)/1.12 var(--f);letter-spacing:-.02em;color:var(--ink);margin-bottom:16px;text-wrap:balance}
+.w7-pick p:not(.no){font:400 16px/1.6 var(--f);color:#3E4526}
+.w7-no ol{counter-reset:w7}
+.w7-no li{counter-increment:w7;display:grid;grid-template-columns:34px minmax(0,150px) minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule);align-items:baseline}
+.w7-no li:last-child{border-bottom:1px solid var(--rule)}
+.w7-no li::before{content:"0" counter(w7);font:700 12px/1 var(--f);letter-spacing:.08em;color:var(--mute)}
+.w7-no b{font:400 18px/1.3 var(--f);color:var(--ink)}
+.w7-no span{font:400 15px/1.5 var(--f);color:var(--mute)}
+@media (max-width:900px){.w7{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.w7-no li{grid-template-columns:28px minmax(0,1fr)}.w7-no li span{grid-column:2}}
+.w7{align-items:stretch}.w7-pick{display:flex;flex-direction:column;justify-content:center}
 </style><div class="case">
 
 <!-- hero -->
@@ -6171,6 +6186,24 @@ p,figcaption,li,dd,h3{text-wrap:pretty}
   </div>
   <figure class="wide skw rv"><img src="trace/sketches.webp" alt="Pencil sketches of seven kiosk forms: a leaning slab, a mushroom canopy, a twisted column, a perforated pod, a ribbed wave, an open booth with two windows, and a stand with a halo." width="1600" height="960"><figcaption class="w">Ideation sketches. I took the open booth forward: one portrait screen at eye level, a shelf for the controls, and room around it for others to watch.</figcaption></figure>
   <div class="w">
+    <div class="w7 rv">
+      <div class="w7-pick">
+        <p class="no">The one I took forward</p>
+        <h3>The open booth: one screen, one shelf, room to watch.</h3>
+        <p>One person plans the drive, but the delay is something a group waits through together. The open booth was the only form that did three things at once: it holds a portrait screen at standing eye height, gives the joystick and two buttons a flat shelf at hand height, and keeps the screen in view for people standing behind the driver. Its flat panels are also the simplest to build and repair on a visitor-centre floor.</p>
+      </div>
+      <div class="w7-no">
+        <p class="no">Why not the other six</p>
+        <ol>
+          <li><b>Leaning slab</b><span>The screen tilts back with nowhere to put the controls, so a joystick would end up at the wrong height.</span></li>
+          <li><b>Mushroom canopy</b><span>The screen hangs off a curved stem at an awkward height, and the canopy takes floor space without helping the drive.</span></li>
+          <li><b>Twisted column</b><span>A small, angled screen only the driver can read, and the twist leaves no flat shelf.</span></li>
+          <li><b>Perforated pod</b><span>It wraps around the driver, so the people waiting can't follow the plan. The curved shell is also costly to make.</span></li>
+          <li><b>Ribbed wave</b><span>Striking, but the screen sits low and small between the ribs, and the shape is hard to build and keep clean.</span></li>
+          <li><b>Halo stand</b><span>The ring is decoration. The narrow post gives no shelf and fits one viewer at a time.</span></li>
+        </ol>
+      </div>
+    </div>
     <div class="pair rv">
       <figure><img src="trace/iso.webp" alt="Grey 3D model of the booth: a portrait screen between two angled windows, above a shelf with a joystick and buttons." width="930" height="1008"><figcaption>The booth as a 3D model.</figcaption></figure>
       <figure class="dimsf"><img src="trace/dims.webp" alt="Side-view sketch of the proposed station: eye height 62 in, screen from 41 to about 72.5 in leaning back 10°, shelf 36 in high and 20 in deep." width="800" height="1200"><figcaption>Sized around a standing visitor. Proposed, not measured.</figcaption></figure>
