@@ -1821,7 +1821,7 @@ body.pc-open{overflow:hidden}body.pc-open #bar{display:none!important}
         <div><i style="background:#5BB6F2;border-radius:50%"></i><dt>Problem</dt><dd>Nobody steers a Mars rover live, and the delay is hard to picture.</dd></div>
         <div><i style="background:#F23ED6;border-radius:0 100% 0 0"></i><dt>Outcome</dt><dd>A five-minute drive with a simulated delay, tested over three rounds. Final runs averaged 4:55, and 2 of 3 explained the delay unaided. The kiosk is a concept.</dd></div>
       </dl>
-      <div class="gos"><a class="go" data-case="trace" href="#trace">View case study <span>→</span></a></div>
+      <div class="gos"><a class="go" data-case="trace" href="#trace">View case study <span>→</span></a><a class="go live" href="#trace" data-trace-live>Try the real prototype <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </article>
 </section>
@@ -5926,6 +5926,36 @@ p,figcaption,li,dd,h3{text-wrap:pretty}
 }
 @media (min-width:641px){.swipe{display:none}}
 @media (max-width:900px){.end .back{justify-self:center;text-align:center}.end .back .fan{width:240px;margin:0 auto}}
+/* ===== live Sol 101 ===== */
+.live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(64px,7vw,110px)}
+.live-f{position:relative;aspect-ratio:3/4;background:#000;border:1px solid var(--dline);overflow:hidden}
+.live-f img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .3s}
+.live-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.live-go{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:14px;border:0;cursor:pointer;background:var(--lime);color:var(--ink);font:400 22px/1 var(--f);padding:18px 26px;border-radius:999px;box-shadow:0 20px 40px rgba(0,0,0,.4);transition:transform .25s}
+.live-go i{font-style:normal;font-size:14px}
+.live-f:hover img{opacity:.7}.live-go:hover{transform:scale(1.04)}
+.live-t h3{font:400 clamp(28px,2.6vw,40px)/1.1 var(--f);letter-spacing:-.02em;color:var(--dtext);margin-bottom:16px;text-wrap:balance}
+.live-t>p:not(.no):not(.live-n){font:400 17px/1.55 var(--f);color:var(--dmute)}
+.live-t ol{display:grid;gap:12px;margin:24px 0 28px;padding-top:20px;border-top:1px solid var(--dline)}
+.live-t li{font:400 16px/1.45 var(--f);color:var(--dmute)}
+.live-t li b{font-weight:400;color:var(--lime)}
+.live-open{display:inline-flex;gap:10px;align-items:center;text-decoration:none;color:var(--dtext);font:400 18px/1 var(--f);padding:13px 20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--dtext);transition:background .2s,color .2s}
+.live-open:hover{background:var(--dtext);color:var(--dark)}
+.live-n{font:400 14px/1.5 var(--f);color:var(--dmute);margin-top:16px}
+@media (max-width:900px){.live{grid-template-columns:minmax(0,1fr)}.live-f{max-width:560px}}
+@media (max-width:640px){.live-go{display:none}.live-f{aspect-ratio:4/3}.live-f img{object-position:top;opacity:.9}.live-open{background:var(--lime);color:var(--ink);box-shadow:none}}
+@media (min-width:901px){.live{grid-template-columns:auto minmax(0,1fr)}.live-f{height:min(820px,calc(100vh - 140px));width:auto}}
+/* live prototype: centred, nothing beside it */
+.live{display:flex!important;justify-content:center}
+.live-f{height:min(820px,calc(100vh - 140px));width:auto;max-width:100%}
+@media (max-width:640px){.live-f{height:auto;width:100%;aspect-ratio:3/4}.live-go{display:flex}.live-f img{object-position:center;opacity:.55}}
+.live-go{white-space:nowrap}@media (max-width:640px){.live-go{font-size:18px;padding:14px 22px}}
+/* live prototype: the full-width exhibit build */
+.live{display:block!important}
+.live-f{width:100%;height:min(860px,calc(100vh - 140px));aspect-ratio:auto;max-width:none}
+.live-f img{object-position:top left}
+@media (max-width:640px){.live-f{height:min(720px,calc(100vh - 120px));aspect-ratio:auto}.live-f img{object-position:top left}}
+.live-go{left:auto;top:auto;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);translate:none}
 </style><div class="case">
 
 <!-- hero -->
@@ -6116,6 +6146,12 @@ p,figcaption,li,dd,h3{text-wrap:pretty}
   <div class="w">
     <div class="head rv"><p class="no">The final exhibit</p><h2 class="big">Sol 101: <em>six screens, one visit.</em></h2>
       <p class="tx">The final version, in a 3:4 portrait frame. A visitor is invited in, reads the ground, drives, then turns back through what Perseverance really did. Only the drive was tested; the other five are concept screens.</p></div>
+    <div class="live rv">
+      <div class="live-f" data-src="trace/drive-a-sol.html">
+        <img src="trace/dsl-poster.webp" alt="" aria-hidden="true">
+        <button type="button" class="live-go" data-live-start><span>Start the prototype</span><i aria-hidden="true">▶</i></button>
+      </div>
+    </div>
     <p class="swipe" aria-hidden="true">Swipe</p>
     <div class="s101 rv">
       <figure><img src="trace/s101-invitation.webp" alt="Sol 101 invitation screen: you're on earth, your rover isn't, over HiRISE contour lines." width="760" height="1013"><figcaption><b>01 Invitation</b>Contour lines from real HiRISE elevation.</figcaption></figure>
@@ -6162,7 +6198,6 @@ p,figcaption,li,dd,h3{text-wrap:pretty}
 <section class="sec dk cs-ch" data-ch="10">
   <div class="w">
     <div class="head rv"><p class="no">On the kiosk</p><h2 class="big">The drive, <em>on a joystick.</em></h2><p class="tx">After the last test, I fitted the drive to the kiosk: no touchscreen, just a joystick and two buttons. The screens below are that station version.</p></div>
-    <figure class="vid rv"><video src="trace-walkthrough.mp4" poster="trace-walkthrough.jpg" controls muted playsinline loop preload="metadata" aria-label="40-second walkthrough of the kiosk: Plan, Send, Wait and Review screens, then the controls."></video><figcaption>A 40-second walkthrough of the kiosk, Plan to Review. Built from the station screens and concept images; not a recording of a live session.</figcaption></figure>
     <p class="swipe" aria-hidden="true">Swipe</p>
     <div class="screens rv">
       <figure><img src="trace/s-plan.webp" alt="Plan screen: PLAN, SEND, REVIEW strip; 3D HiRISE terrain with a waypoint 9 m away and a Rover's eyes inset; REMOVE and SEND labels; instruments for sol, metres left 241, to goal 532 m, waypoints, and signal 6 s, real 4–22 min." width="800" height="1067">
@@ -6257,7 +6292,9 @@ const rail=root.querySelector('.rail');if(rail){const ra=[...rail.querySelectorA
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 root.querySelectorAll('.rv').forEach(el=>io.observe(el));
 let open=false;
-const enter=()=>{document.body.classList.add('case-open');host.hidden=false;window.__heroOff=true;window.__caseCur='trace';scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('scroll'))};
+const enter=()=>{document.body.classList.add('case-open');host.hidden=false;window.__heroOff=true;window.__caseCur='trace';scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('scroll'));
+  if(window.__traceJump){window.__traceJump=false;const go=()=>{const L=root.querySelector('.live');if(!L)return;L.closest('.sec').querySelectorAll('.rv').forEach(x=>x.classList.add('in'));const y=L.getBoundingClientRect().top+scrollY-Math.max(90,(innerHeight-L.offsetHeight)/2);scrollTo({top:Math.max(0,y),behavior:'instant'});dispatchEvent(new Event('scroll'))};requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,350)}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-trace-live]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();window.__traceJump=true;if(open){enter();return}openCase(a)},true);
 const openCase=(fromEl,push=true,quiet=false)=>{if(open)return;open=true;if(push){try{history.pushState({case:'trace'},'','#trace')}catch(e){}}
   if(quiet||!window.caseVeil)return enter();window.caseVeil('trace',fromEl&&fromEl.getBoundingClientRect?fromEl.getBoundingClientRect():null,'open',enter)};
 const close=(to='works',pop=false,then,quiet=false)=>{if(!open)return;open=false;
@@ -6267,6 +6304,13 @@ const close=(to='works',pop=false,then,quiet=false)=>{if(!open)return;open=false
   if(!pop&&location.hash==='#trace'){try{history.pushState({},'',location.pathname+location.search)}catch(e){}}
   if(quiet||!window.caseVeil)return done();window.caseVeil('trace',null,'close',done)};
 window.CASES=window.CASES||{};window.CLOSERS=window.CLOSERS||{};window.CASES.trace=openCase;window.CLOSERS.trace=close;
+root.addEventListener('click',e=>{const s=e.target.closest('[data-live-start],.live-f');if(!s)return;const f=s.closest('.live-f')||s;if(f.querySelector('iframe'))return;
+  const fr=document.createElement('iframe');fr.src=f.dataset.src;fr.title='Drive a Sol, working prototype';fr.allow='fullscreen; autoplay';f.innerHTML='';f.appendChild(fr);setTimeout(()=>fr.focus(),400);
+  /* the site's diamond cursor keeps following the mouse inside the prototype */
+  fr.addEventListener('load',()=>{try{const w=fr.contentWindow,d=fr.contentDocument;if(!w||!d)return;
+    const fit=d.createElement('style');fit.textContent='.gtitle small{display:none}';d.head.appendChild(fit);if(document.documentElement.classList.contains('sc-on')){const st=d.createElement('style');st.textContent='*{cursor:none!important}input,textarea{cursor:text!important}';d.head.appendChild(st)}
+    const fwd=t=>w.addEventListener(t,e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const r=fr.getBoundingClientRect();window.dispatchEvent(new PointerEvent(t,{clientX:r.left+e.clientX,clientY:r.top+e.clientY,pointerType:'mouse',bubbles:true}))},{passive:true});
+    ['pointermove','pointerdown','pointerup'].forEach(fwd)}catch(_){}})});
 root.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
   if(a.dataset.j){e.preventDefault();const t=root.getElementById(a.dataset.j);t&&t.scrollIntoView({behavior:'smooth'});return}
   if(a.getAttribute('aria-disabled')==='true'){e.preventDefault();return}
